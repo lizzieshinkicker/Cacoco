@@ -91,7 +91,7 @@ jobs:
     # macOS binaries aren't really ready for real releases yet
     if: github.event_name != 'release'
     needs: version
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     env:
       RELEASE_VERSION: ${{ needs.version.outputs.version }}
     steps:

@@ -18,7 +18,7 @@ jobs:
             platform: Linux
           - os: windows-latest
             platform: Windows
-          - os: macos-latest
+          - os: macos-15-intel
             platform: macOS
     steps:
     - uses: actions/checkout@v6

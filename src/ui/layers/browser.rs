@@ -39,11 +39,27 @@ const LIB_GROUPS: &[LibraryGroup] = &[
 ];
 
 /// Draws the list of fonts currently registered in the project's SBARDEF.
-/// Draws the list of fonts currently registered in the project's SBARDEF.
 pub fn draw_fonts_content(ui: &mut egui::Ui, file: &mut SBarDefFile, assets: &AssetStore) -> bool {
     let mut changed = false;
     let mut remove_num = None;
     let mut remove_hud = None;
+
+    if file.data.hud_fonts.is_empty() && file.data.number_fonts.is_empty() {
+        ui.vertical_centered(|ui| {
+            ui.add_space(20.0);
+            ui.label(egui::RichText::new("No fonts registered yet.").weak());
+            ui.add_space(4.0);
+            ui.label(
+                egui::RichText::new(
+                    "Add fonts from the IWAD or Library tab,\nor right-click a set of assets in Graphics\nand make a font that way!",
+                )
+                    .weak()
+                    .italics()
+                    .size(11.0),
+            );
+        });
+        return false;
+    }
 
     if !file.data.hud_fonts.is_empty() {
         ui.label(egui::RichText::new("HUD Fonts"));
