@@ -185,6 +185,8 @@ impl LumpUI for SBarDefFile {
                 let default_num_font = self.data.number_fonts.first().map(|font| font.name.clone());
                 let has_hud = default_hud_font.is_some();
                 let has_num = default_num_font.is_some();
+                let hud_hint = "Requires a HUD Font. Add one in the IWAD or Library tab,\nor right-click a set of assets in Graphics to make your own!";
+                let num_hint = "Requires a Number Font. Add one in the IWAD or Library tab\nor right-click a set of assets in Graphics to make your own!";
 
                 if ContextMenu::button(ui, "Canvas Group", true) {
                     new_element = Some(ElementWrapper {
@@ -204,7 +206,7 @@ impl LumpUI for SBarDefFile {
                         ..Default::default()
                     });
                 }
-                if ContextMenu::button(ui, "Text String", has_hud) {
+                if ContextMenu::button_with_hint(ui, "Text String", has_hud, hud_hint) {
                     let mut el = ElementWrapper {
                         data: Element::Canvas(CanvasDef::default()),
                         _cacoco_text: Some(TextHelperDef {
@@ -247,7 +249,9 @@ impl LumpUI for SBarDefFile {
                     });
                 }
                 ui.separator();
-                if is_extended && ContextMenu::button(ui, "Dynamic String", has_hud) {
+                if is_extended
+                    && ContextMenu::button_with_hint(ui, "Dynamic String", has_hud, hud_hint)
+                {
                     new_element = Some(ElementWrapper {
                         data: Element::String(StringDef {
                             font: default_hud_font.clone().unwrap(),
@@ -257,7 +261,7 @@ impl LumpUI for SBarDefFile {
                         ..Default::default()
                     });
                 }
-                if ContextMenu::button(ui, "Number", has_num) {
+                if ContextMenu::button_with_hint(ui, "Number", has_num, num_hint) {
                     new_element = Some(ElementWrapper {
                         data: Element::Number(NumberDef {
                             font: default_num_font.clone().unwrap(),
@@ -267,7 +271,7 @@ impl LumpUI for SBarDefFile {
                         ..Default::default()
                     });
                 }
-                if ContextMenu::button(ui, "Selected Ammo", has_num) {
+                if ContextMenu::button_with_hint(ui, "Selected Ammo", has_num, num_hint) {
                     new_element = Some(ElementWrapper {
                         data: Element::Number(NumberDef {
                             font: default_num_font.clone().unwrap(),
@@ -278,7 +282,7 @@ impl LumpUI for SBarDefFile {
                         ..Default::default()
                     });
                 }
-                if ContextMenu::button(ui, "Percent", has_num) {
+                if ContextMenu::button_with_hint(ui, "Percent", has_num, num_hint) {
                     new_element = Some(ElementWrapper {
                         data: Element::Percent(NumberDef {
                             font: default_num_font.clone().unwrap(),
@@ -288,7 +292,7 @@ impl LumpUI for SBarDefFile {
                         ..Default::default()
                     });
                 }
-                if ContextMenu::button(ui, "Selected Ammo %", has_num) {
+                if ContextMenu::button_with_hint(ui, "Selected Ammo %", has_num, num_hint) {
                     new_element = Some(ElementWrapper {
                         data: Element::Percent(NumberDef {
                             font: default_num_font.unwrap(),
@@ -300,7 +304,8 @@ impl LumpUI for SBarDefFile {
                     });
                 }
                 ui.separator();
-                if is_extended && ContextMenu::button(ui, "Component", has_hud) {
+                if is_extended && ContextMenu::button_with_hint(ui, "Component", has_hud, hud_hint)
+                {
                     new_element = Some(ElementWrapper {
                         data: Element::Component(ComponentDef {
                             font: default_hud_font.unwrap(),

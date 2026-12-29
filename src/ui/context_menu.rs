@@ -73,6 +73,25 @@ impl ContextMenu {
     }
 
     pub fn button(ui: &mut egui::Ui, text: &str, enabled: bool) -> bool {
+        let response = Self::button_response(ui, text, enabled);
+        enabled && response.clicked()
+    }
+
+    pub fn button_with_hint(
+        ui: &mut egui::Ui,
+        text: &str,
+        enabled: bool,
+        disabled_hint: &str,
+    ) -> bool {
+        let response = Self::button_response(ui, text, enabled);
+        if !enabled {
+            response.on_hover_text(disabled_hint);
+            return false;
+        }
+        response.clicked()
+    }
+
+    fn button_response(ui: &mut egui::Ui, text: &str, enabled: bool) -> egui::Response {
         let height = 24.0;
         let (rect, response) = ui.allocate_exact_size(
             egui::vec2(ui.available_width(), height),
@@ -98,6 +117,6 @@ impl ContextMenu {
             text_color,
         );
 
-        enabled && response.clicked()
+        response
     }
 }

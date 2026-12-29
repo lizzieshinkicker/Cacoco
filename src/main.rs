@@ -47,6 +47,7 @@ const TITLES: &[&str] = &[
     "We thought this would be way easier!",
     "Eventually supporting INTERLEVEL and FINALE!",
     "...Do you think SLADE先輩 noticed me?",
+    "Specially featured at the 2026 Cacowards! <3",
 ];
 
 /// May whatever work of art, creativity, joy, or other little miracle that passes through
